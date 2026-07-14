@@ -1,0 +1,4 @@
+# PyQt6 has no python3-pyqt6 apt package on Ubuntu 22.04, so it isn't
+# rosdep-resolvable -- install manually:
+#   pip install -r requirements.txt
+PyQt6>=6.4

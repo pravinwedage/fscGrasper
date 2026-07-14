@@ -1,0 +1,12 @@
+# Request a new Tier-2 calibration envelope. The bridge validates that
+# [min_pulse_us, max_pulse_us] is a subset of its own Tier-1 hardware
+# bounds, and that grasp/release pulses fall within it, before forwarding
+# to the ESP32. The ESP32 re-validates against its own Tier-1 bounds
+# before persisting to NVS. See docs/calibration.md.
+uint16 grasp_pulse_us
+uint16 release_pulse_us
+uint16 min_pulse_us
+uint16 max_pulse_us
+---
+bool success
+string message

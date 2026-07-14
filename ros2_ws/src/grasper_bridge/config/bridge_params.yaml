@@ -1,0 +1,17 @@
+esp32_bridge_node:
+  ros__parameters:
+    # IP of the ESP32 (it runs the TCP *server*; the bridge is the client).
+    # Update to match your network's DHCP reservation / static IP.
+    esp32_ip: "192.168.1.50"
+    esp32_port: 5001
+
+    state_publish_rate_hz: 4.0
+
+    # Tier-1 absolute hardware safety bounds. Never overridable via the
+    # /grasper/calibrate service -- must match ABSOLUTE_MIN_US /
+    # ABSOLUTE_MAX_US in firmware/esp32_servo_node/include/config.h.
+    bridge_min_us: 500
+    bridge_max_us: 2500
+
+    reconnect_backoff_initial_s: 1.0
+    reconnect_backoff_max_s: 10.0
